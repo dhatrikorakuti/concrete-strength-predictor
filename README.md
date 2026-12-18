@@ -1,6 +1,7 @@
 # Concrete Compressive Strength Predictor & Cost Optimizer
 
-**Author:** Dhatri
+**Author:** Dhatri  
+**Live App:** https://concrete-strength-predictor-qbpzsylt7zhmgvcazqzysh.streamlit.app/
 
 An end-to-end, 100% offline machine learning pipeline and interactive **Streamlit** web application for predicting concrete compressive strength (MPa), quantifying per-mix prediction uncertainty, and identifying lowest-cost structurally safe mix designs.
 

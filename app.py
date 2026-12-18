@@ -523,6 +523,37 @@ def main() -> None:
 
                 st.dataframe(opt_df, use_container_width=True)
 
+                fig_opt, ax_opt = plt.subplots(figsize=(7, 3.8))
+                ax_opt.scatter(
+                    opt_df["cost_per_m3"],
+                    opt_df["predicted_strength_mpa"],
+                    color="#2b7bba",
+                    s=70,
+                    alpha=0.85,
+                    label="Safe Candidate Mixes (PASS)",
+                )
+                ax_opt.scatter(
+                    [best["cost_per_m3"]],
+                    [best["predicted_strength_mpa"]],
+                    color="#2ca02c",
+                    s=140,
+                    marker="*",
+                    label=f"Lowest-Cost Safe Mix (${best['cost_per_m3']:.2f}/m³)",
+                )
+                ax_opt.axhline(
+                    safe_threshold,
+                    color="#ff7f0e",
+                    linestyle="--",
+                    label=f"Safe Threshold ({safe_threshold:.1f} MPa)",
+                )
+                ax_opt.set_xlabel("Estimated Cost ($/m³)")
+                ax_opt.set_ylabel("Predicted Strength (MPa)")
+                ax_opt.set_title("Cost vs. Strength Trade-off (Top Safe Mixes)")
+                ax_opt.grid(True, alpha=0.3)
+                ax_opt.legend(fontsize=8)
+                st.pyplot(fig_opt)
+                plt.close(fig_opt)
+
     # ------------------------------------------------------------------
     # TAB 4: Model & Risk Diagnostics
     # ------------------------------------------------------------------
