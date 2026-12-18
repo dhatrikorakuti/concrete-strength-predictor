@@ -112,8 +112,8 @@ def main() -> None:
 
     st.title("🧱 Concrete Compressive Strength Predictor & Cost Optimizer")
     st.caption(
-        "100% Offline Machine Learning App (No LLM or API keys required) — "
-        "powered by a trained scikit-learn `ExtraTreesRegressor` pipeline."
+        "Trained scikit-learn `ExtraTreesRegressor` pipeline for structural safety screening, "
+        "uncertainty quantification, and ready-mix cost optimization."
     )
 
     with st.expander("ℹ️ New here? How this app works (3 quick steps)", expanded=False):
